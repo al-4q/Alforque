@@ -5,7 +5,7 @@ import java.util.*;
 
 public class TASKTRACKERSYSTEM{
 
-    // ----------- VIEW ALL USERS ----------- 
+   
     public static void viewAllUsers() {
         config db = new config();
         String query = "SELECT * FROM tbl_users";
@@ -32,7 +32,7 @@ public class TASKTRACKERSYSTEM{
         System.out.println("------------------------------------------------------");
     }
 
-    // ----------- VIEW PROJECTS ----------- 
+    
     public static void viewProjects() {
         config db = new config();
         String query = "SELECT * FROM tbl_projects";
@@ -59,7 +59,7 @@ public class TASKTRACKERSYSTEM{
         System.out.println("---------------------------------------------------------------");
     }
 
-    // ----------- VIEW TASKS ----------- 
+   
     public static void viewTasks() {
         config db = new config();
         String query = "SELECT * FROM tbl_tasks";
@@ -86,15 +86,13 @@ public class TASKTRACKERSYSTEM{
         System.out.println("------------------------------------------------------");
     }
 
-    // ----------- EMAIL VALIDATION -----------
+    
     public static boolean isValidEmail(String email) {
         String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
         return email.matches(emailRegex);
     }
 
-    // ============================================================== 
-    // MAIN MENU
-    // ============================================================== 
+    
     public static void main(String[] args) {
         config.connectDB(); 
         config db = new config();
@@ -112,14 +110,14 @@ public class TASKTRACKERSYSTEM{
 
             switch (option) {
 
-                // ===================== LOGIN =======================
+                
                 case 1:
                     System.out.print("Enter Email: ");
                     String email = sc.nextLine();
                     System.out.print("Enter Password: ");
                     String pass = sc.nextLine();
 
-                    // Check if email exists
+                  
                     String checkEmailSQL = "SELECT * FROM tbl_users WHERE u_email = ?";
                     List<Map<String, Object>> checkEmail = db.fetchRecords(checkEmailSQL, email);
 
@@ -128,7 +126,7 @@ public class TASKTRACKERSYSTEM{
                         break;
                     }
 
-                    // Check password
+                  
                     String sql = "SELECT * FROM tbl_users WHERE u_email = ? AND u_pass = ?";
                     List<Map<String, Object>> userData = db.fetchRecords(sql, email, pass);
 
@@ -149,7 +147,7 @@ public class TASKTRACKERSYSTEM{
 
                     System.out.println("\nWelcome, " + user.get("u_name") + " (" + role + ")");
 
-                    // ================= ADMIN DASHBOARD =================
+                    
                     if (role.equalsIgnoreCase("Admin")) {
                         boolean adminLoggedIn = true;
 
@@ -229,7 +227,7 @@ public class TASKTRACKERSYSTEM{
                         }
                     }
 
-                    // ================= MANAGER DASHBOARD =================
+                    
                     else if (role.equalsIgnoreCase("Manager")) {
                         boolean managerLoggedIn = true;
 
@@ -283,7 +281,7 @@ public class TASKTRACKERSYSTEM{
                                     }
                                     break;
 
-                                case 4:  // Assign Project
+                                case 4:  
                                     viewProjects();
                                     viewAllUsers();
                                     System.out.print("Enter Project ID to assign: ");
@@ -326,7 +324,7 @@ public class TASKTRACKERSYSTEM{
                         }
                     }
 
-                    // ================= EMPLOYEE DASHBOARD =================
+                   
                     else if (role.equalsIgnoreCase("Employee")) {
                         boolean employeeLoggedIn = true;
 
@@ -411,7 +409,7 @@ public class TASKTRACKERSYSTEM{
                     }
                     break;
 
-                // ======================= REGISTER ========================
+                
                 case 2:
                     System.out.println("\n===== Register New User =====");
                     System.out.print("Enter Name: ");
@@ -472,7 +470,7 @@ public class TASKTRACKERSYSTEM{
                     System.out.println("Invalid option. Please try again.");
             }
 
-            // Only ask to continue if not exiting
+            
             if (running) {
                 System.out.print("\nWould you like to try again? (Y/N): ");
                 char again = sc.next().charAt(0);

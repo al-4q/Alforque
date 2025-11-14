@@ -5,20 +5,20 @@ import java.util.*;
 
 public class config {
 
-    // ---------------- CONNECT TO DATABASE ----------------
+    
     public static Connection connectDB() {
         Connection con = null;
         try {
-            Class.forName("org.sqlite.JDBC"); // Load SQLite driver
-            con = DriverManager.getConnection("jdbc:sqlite:tastracker.db"); // Your DB file
-            // System.out.println("Connection successful!");
+            Class.forName("org.sqlite.JDBC"); 
+            con = DriverManager.getConnection("jdbc:sqlite:tastracker.db");
+            
         } catch (Exception e) {
             System.out.println("Connection failed: " + e.getMessage());
         }
         return con;
     }
 
-    // ---------------- ADD RECORD ----------------
+    
     public void addRecord(String sql, Object... values) {
         try (Connection conn = connectDB();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -34,7 +34,7 @@ public class config {
         }
     }
 
-    // ---------------- VIEW RECORDS ----------------
+   
     public void viewRecords(String sqlQuery, String[] columnHeaders, String[] columnNames) {
         if (columnHeaders.length != columnNames.length) {
             System.out.println("Mismatch between column headers and names.");
@@ -45,7 +45,7 @@ public class config {
              PreparedStatement pstmt = conn.prepareStatement(sqlQuery);
              ResultSet rs = pstmt.executeQuery()) {
 
-            // Print header
+            
             System.out.println("--------------------------------------------------------------------------------");
             for (String header : columnHeaders) {
                 System.out.printf("%-20s", header);
@@ -53,7 +53,7 @@ public class config {
             System.out.println();
             System.out.println("--------------------------------------------------------------------------------");
 
-            // Print rows
+            
             while (rs.next()) {
                 for (String col : columnNames) {
                     String value = rs.getString(col);
@@ -68,7 +68,7 @@ public class config {
         }
     }
 
-    // ---------------- UPDATE RECORD ----------------
+    
     public void updateRecord(String sql, Object... values) {
         try (Connection conn = connectDB();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -84,7 +84,7 @@ public class config {
         }
     }
 
-    // ---------------- DELETE RECORD ----------------
+    
     public void deleteRecord(String sql, Object... values) {
         try (Connection conn = connectDB();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -100,7 +100,7 @@ public class config {
         }
     }
 
-    // ---------------- FETCH RECORDS ----------------
+    
     public List<Map<String, Object>> fetchRecords(String sqlQuery, Object... values) {
         List<Map<String, Object>> records = new ArrayList<>();
 
